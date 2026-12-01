@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 
-# Dependabot が Ruby 3.2 以下で動かない gem を選ばないよう、対応する Ruby の範囲を書く
-ruby '>= 3.3'
+# 対応する Ruby の範囲（README と CI のマトリクスもこれに合わせる）
+ruby '>= 4.0'
 
 gem 'sinatra'
 gem "sinatra-contrib"
