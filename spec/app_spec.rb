@@ -25,7 +25,8 @@ RSpec.describe LodApp do
     it 'LOD を作った GLB を返す' do
       post '/api/create_lod', params
 
-      expect(last_response.status).to eq 200
+      # 失敗したとき、どのコマンドのエラーか分かるように本文も出す
+      expect(last_response.status).to eq(200), "#{last_response.status}: #{last_response.body}"
       expect(last_response.content_type).to eq 'application/octet-stream'
       expect(last_response.body.byteslice(0, 4)).to eq 'glTF'
     end
